@@ -4,7 +4,7 @@ const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 const whatsapp = $("#whatsapp");
 const grainQuote = $("#grain-quote");
-const grainMessage = "Hola, DAG. Me interesa comprar granos al mayoreo. ¿Qué granos tienen disponibles y cuál es el peso y el precio por costal?";
+const grainMessage = "Hola, DAG. Me interesa la venta al mayoreo en costales de 25 kg. ¿Me pueden compartir precios y disponibilidad de frijol, avena, azúcar y lenteja?";
 grainQuote.href = "https://wa.me/" + destinoWhatsApp + "?text=" + encodeURIComponent(grainMessage);
 grainQuote.hidden = false;
 const root = document.documentElement;
