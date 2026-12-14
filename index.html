@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DAG | Distribuidora de Alimentos Guadalajara</title>
-<meta name="description" content="Compara las despensas Básica, Intermedia y Completa de DAG. Consulta productos, precios y calcula tu pedido para el hogar, tu empresa o institución.">
+<meta name="description" content="Compara las despensas Básica, Intermedia y Completa de DAG. Cotiza despensas y granos al mayoreo por costal en Guadalajara.">
 <meta name="theme-color" content="#082746">
 <script>
   // Aplica el tema antes de que el navegador pinte el contenido.
@@ -20,8 +20,8 @@
 <link rel="icon" href="img/dag.svg">
 <link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/portada.webp?v=2" as="image">
-<link rel="stylesheet" href="estilos.css?v=4">
-<script src="sitio.js?v=4" defer></script>
+<link rel="stylesheet" href="estilos.css?v=5">
+<script src="sitio.js?v=5" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -42,6 +42,7 @@
 <nav id="nav" aria-label="Principal">
 <a href="#inicio" aria-current="location">Inicio</a>
 <a href="#despensas">Despensas</a>
+<a href="#granos">Granos</a>
 <a href="#marcas">Marcas</a>
 <a href="#nosotros">Nosotros</a>
 </nav>
@@ -86,6 +87,21 @@ Mi cotización
 <p class="sub">Elige la que mejor se adapte a tu presupuesto.</p>
 <div class="cards" id="cards"></div>
 <p class="note">Precios por despensa en pesos mexicanos. Las imágenes son ilustrativas.</p>
+</div>
+</section>
+<section id="granos" aria-labelledby="grain-title">
+<div class="wrap block wholesale">
+<div>
+<p class="kicker">Venta por costal</p>
+<h2 id="grain-title">Granos al mayoreo</h2>
+<p class="grain-copy">Dinos qué grano buscas y cuántos costales necesitas. Te confirmamos la disponibilidad, el peso y el precio por volumen.</p>
+<a class="btn gold" id="grain-quote" target="_blank" rel="noopener noreferrer" hidden>
+<svg aria-hidden="true"><use href="#chat"/></svg>Cotizar granos por WhatsApp</a>
+</div>
+<figure>
+<img src="img/costal.webp" width="1536" height="1024" loading="lazy" alt="Costal de maíz junto a una persona de pie para comparar su tamaño">
+<figcaption>Imagen ilustrativa de un costal de <strong>20 kg</strong>. Peso por confirmar.</figcaption>
+</figure>
 </div>
 </section>
 <section id="marcas" class="wrap block">

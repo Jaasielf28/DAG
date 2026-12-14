@@ -3,6 +3,10 @@ const destinoWhatsApp = "5213314460232";
 const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 const whatsapp = $("#whatsapp");
+const grainQuote = $("#grain-quote");
+const grainMessage = "Hola, DAG. Me interesa comprar granos al mayoreo. ¿Qué granos tienen disponibles y cuál es el peso y el precio por costal?";
+grainQuote.href = "https://wa.me/" + destinoWhatsApp + "?text=" + encodeURIComponent(grainMessage);
+grainQuote.hidden = false;
 const root = document.documentElement;
 const themeButton = $("#theme");
 function applyTheme(theme) {
@@ -228,7 +232,7 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
       observer.unobserve(entry.target);
     }
   }, {rootMargin: "0px 0px -12px 0px"});
-  all(".benefits .wrap, .catalog .title, .catalog .sub, .cards article, .catalog .note, #marcas .title, .brand-reel, .company > *, footer .wrap")
+  all(".benefits .wrap, .catalog .title, .catalog .sub, .cards article, .catalog .note, .wholesale > *, #marcas .title, .brand-reel, .company > *, footer .wrap")
     .forEach(element => reveal.observe(element));
 }
 
