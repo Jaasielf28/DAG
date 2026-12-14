@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAG | Distribuidora de Alimentos Guadalajara</title>
+<meta name="description" content="Compara las despensas Básica, Intermedia y Completa de DAG. Consulta productos, precios y calcula tu pedido para el hogar, tu empresa o institución.">
+<meta name="theme-color" content="#082746">
+<script>
+  // Aplica el tema antes de que el navegador pinte el contenido.
+  (() => {
+    let theme;
+    try { theme = localStorage.getItem("dag-tema"); } catch {}
+    if (theme !== "dark" && theme !== "light") {
+      theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>
+<link rel="icon" href="img/dag.svg">
+<link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/portada.webp?v=2" as="image">
+<link rel="stylesheet" href="estilos.css?v=4">
+<script src="sitio.js?v=4" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="box" viewBox="0 0 24 24"><path d="m3 6.8 9-5 9 5v10.4l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10.4M7.5 4.3l9 5v4"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1.5"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8 11h8m-8 5h6"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4ZM8 10h8m-8 4h5"/></symbol>
+<symbol id="truck" viewBox="0 0 24 24"><path d="M2 6V4h12v13H8m-4 0H2v-4m12-5h5l3 5v4h-1m-4 0h-3m-13-8h7m-5 3h3"/><circle cx="6" cy="18" r="2.3"/><circle cx="19" cy="18" r="2.3"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2c3 2 6 3 9 3v6c0 5-4 9-9 11-5-2-9-6-9-11V5c3 0 6-1 9-3ZM8 12l2.5 2.5 5.5-6"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24"><path d="M3 4a1 1 0 0 1 1-1h8l9 9a1.5 1.5 0 0 1 0 2l-7 7a1.5 1.5 0 0 1-2 0l-9-9Z"/><circle cx="8" cy="8" r="1.6"/></symbol>
+<symbol id="headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 1 1 18 0v6q0 4-5 4h-4"/><rect x="3" y="11" width="4" height="7" rx="1.5"/><rect x="17" y="11" width="4" height="7" rx="1.5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+</svg>
+<a class="skip" href="#despensas">Saltar al catálogo</a>
+<header>
+<div class="wrap bar">
+<a href="#inicio" aria-label="DAG, inicio"><img class="logo" src="img/dag.svg?v=2" alt="DAG"></a>
+<nav id="nav" aria-label="Principal">
+<a href="#inicio" aria-current="location">Inicio</a>
+<a href="#despensas">Despensas</a>
+<a href="#marcas">Marcas</a>
+<a href="#nosotros">Nosotros</a>
+</nav>
+<div class="bar-tools">
+<button type="button" class="icon-btn" id="theme" aria-label="Activar modo oscuro">
+<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+</button>
+<button type="button" class="quote-link" data-quote aria-haspopup="dialog" aria-controls="quote">
+<span class="quote-icon" aria-hidden="true"><svg><use href="#list"/></svg><span id="counter" hidden></span></span>
+Mi cotización
+</button>
+</div>
+<button aria-label="Menú" aria-expanded="false" aria-controls="nav" id="toggle"><svg><use href="#menu"/></svg></button>
+</div>
+</header>
+<main>
+<section id="inicio" class="hero">
+<div class="wrap intro">
+<p class="kicker">Distribuidora de Alimentos Guadalajara</p>
+<h1>Despensas para<br>cada <span>necesidad<svg viewBox="0 0 350 22" preserveAspectRatio="none" aria-hidden="true"><path d="M1 19C78 1 252-8 348 14c-97-10-231-4-342 8Z" fill="#f5b322" stroke="none"/></svg></span>.</h1>
+<p class="lead">Armamos y distribuimos despensas con marcas de confianza para hogares, empresas e instituciones.</p>
+<div class="actions">
+<a href="#despensas" class="btn gold"><svg><use href="#box"/></svg>Ver despensas</a>
+<button class="btn outline" data-quote><svg><use href="#chat"/></svg>Cotizar ahora</button>
+</div>
+</div>
+<div class="photo">
+<img src="img/portada.webp?v=2" alt="Caja DAG con arroz, aceite, leche, conservas y otros productos de despensa" fetchpriority="high" width="1774" height="887">
+<div class="seal">Desde<strong>$180</strong>MXN</div>
+</div>
+</section>
+<div class="benefits"><div class="wrap">
+<div><svg><use href="#shield"/></svg><div><strong>Calidad e inocuidad</strong>Productos seleccionados</div></div>
+<div><svg><use href="#truck"/></svg><div><strong>Entregas puntuales</strong>Logística eficiente</div></div>
+<div><svg><use href="#tag"/></svg><div><strong>Precios competitivos</strong>Opciones para tu presupuesto</div></div>
+<div><svg><use href="#headset"/></svg><div><strong>Atención personalizada</strong>Te ayudamos a elegir</div></div>
+</div></div>
+<section class="block catalog" id="despensas">
+<div class="wrap">
+<h2 class="title">Nuestras despensas</h2>
+<p class="sub">Elige la que mejor se adapte a tu presupuesto.</p>
+<div class="cards" id="cards"></div>
+<p class="note">Precios por despensa en pesos mexicanos. Las imágenes son ilustrativas.</p>
+</div>
+</section>
+<section id="marcas" class="wrap block">
+<h2 class="title">Marcas que manejamos</h2>
+<div class="brand-reel">
+<div class="brand-window">
+<div class="brand-track">
+<div class="brands" id="brands">
+  <div class="colgate"><img src="img/marcas/colgate.png" alt="Colgate" loading="lazy"></div>
+  <div class="petalo"><img src="img/marcas/petalo.jpg" alt="Pétalo" loading="lazy"></div>
+  <div class="moderna"><img src="img/marcas/moderna.png" alt="La Moderna" loading="lazy"></div>
+  <div class="tuny"><img src="img/marcas/tuny.svg" alt="Tuny" loading="lazy"></div>
+  <div class="zulka"><img src="img/marcas/zulka.png" alt="Zulka" loading="lazy"></div>
+  <div class="marias"><img src="img/marcas/marias.png" alt="Marías" loading="lazy"></div>
+  <div class="herdez"><img src="img/marcas/herdez.svg" alt="Herdez" loading="lazy"></div>
+  <div class="legal"><img src="img/marcas/legal.png" alt="Café Legal" loading="lazy"></div>
+  <div class="lala"><img src="img/marcas/lala.svg" alt="Lala" loading="lazy"></div>
+  <div class="santaclara"><img src="img/marcas/santaclara.svg" alt="Santa Clara" loading="lazy"></div>
+</div>
+</div>
+</div>
+<button type="button" class="icon-btn" id="brand-motion" aria-label="Ver todas las marcas" aria-controls="brands" aria-expanded="false" hidden>
+<svg class="grid" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+<svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 12 8-12 8Z" fill="currentColor"/></svg>
+</button>
+</div>
+</section>
+<section id="nosotros">
+<div class="wrap block company">
+<img loading="lazy" src="img/armado.webp?v=3" alt="Ilustración del armado de una despensa DAG">
+<div>
+<p class="kicker">Sobre nosotros</p>
+<h2>Distribuidora de Alimentos Guadalajara</h2>
+<details open><summary>Nuestra misión</summary>
+<p>Brindar soluciones integrales de abastecimiento mediante la integración y distribución de despensas con productos de alta calidad, inocuidad y precios competitivos, satisfaciendo las necesidades de hogares, empresas e instituciones. Nos distinguimos por nuestro compromiso, puntualidad, eficiencia logística y atención personalizada.</p></details>
+<details><summary>Nuestra visión</summary>
+<p>Ser una empresa líder y referente en el sector de abastecimiento y distribución de despensas en México, reconocida por su excelencia operativa, confiabilidad, calidad de sus productos y capacidad para generar valor a nuestros clientes, colaboradores y comunidades.</p></details>
+<details><summary>Nuestros valores</summary>
+<dl>
+<dt>Calidad e inocuidad</dt><dd>Garantizamos la selección cuidadosa de productos y el cumplimiento de estándares de calidad e higiene.</dd>
+<dt>Honestidad e integridad</dt><dd>Actuamos con transparencia, responsabilidad y ética en cada relación comercial.</dd>
+<dt>Compromiso y responsabilidad</dt><dd>Cumplimos nuestros acuerdos, entregas y obligaciones con profesionalismo.</dd>
+<dt>Eficiencia e innovación</dt><dd>Mejoramos continuamente nuestros procesos de abastecimiento, distribución y servicio.</dd>
+<dt>Sostenibilidad</dt><dd>Promovemos el uso responsable de los recursos y prácticas que contribuyan al cuidado ambiental.</dd>
+<dt>Respeto y trabajo en equipo</dt><dd>Fomentamos relaciones basadas en el respeto, la colaboración y el crecimiento conjunto.</dd>
+</dl></details>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#inicio">DAG - Distribuidora de Alimentos Guadalajara</a><button class="btn gold" data-quote><svg><use href="#list"/></svg>Cotizar despensas</button></div></footer>
+<dialog id="product" aria-labelledby="productName">
+<div class="modal-head"><h2 id="productName"></h2><button class="close" aria-label="Cerrar"><svg><use href="#close"/></svg></button></div>
+<div class="scroll">
+<div class="switch"><button aria-pressed="true">Contenido</button><button aria-pressed="false">Ver imagen</button></div>
+<ul id="contents"></ul><a hidden target="_blank" rel="noopener" id="sheet"><img id="flyer" alt=""><span>Abrir imagen completa</span></a>
+</div>
+<div class="modal-foot"><strong id="cost"></strong><button class="btn gold" id="add">Agregar a cotización</button></div>
+</dialog>
+<dialog id="quote" aria-labelledby="quoteName">
+<div class="modal-head"><h2 id="quoteName">Mi cotización</h2><button class="close" aria-label="Cerrar"><svg><use href="#close"/></svg></button></div>
+<div class="scroll">
+<p>Indica cuántas despensas de cada tipo necesitas.</p>
+<div id="rows"></div>
+<div class="total"><span>Total estimado</span><strong id="amount" aria-live="polite"></strong></div>
+<p class="note">El total solo incluye las despensas. Revisa el mensaje en WhatsApp y pulsa Enviar para solicitar la cotización.</p>
+<textarea readonly aria-label="Texto de la solicitud" id="message" hidden></textarea>
+<div role="status" id="status"></div>
+</div>
+<div class="modal-foot quote-actions">
+<a class="btn" id="whatsapp" target="_blank" rel="noopener noreferrer" aria-disabled="true" role="link">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 11.7a9.5 9.5 0 0 1-14.1 8.4L2 21.6l1.5-5.2a9.5 9.5 0 1 1 18-4.7Z"/><path stroke="none" fill="currentColor" d="M8 6.8c.4-.1.8 0 1 .4l1.1 2.6c.2.4-.2.8-.8 1.5-.2.2-.2.4 0 .7a7.3 7.3 0 0 0 3.7 3c.3.1.4 0 .6-.2l1-1.3c.2-.3.5-.3.8-.2l2.4 1.2c.3.2.3.5.2 1-.2 1.3-1.7 2.2-3 2.1-2.8-.2-6.4-2.6-8.1-5.6C5.6 9.8 6.2 7.8 7.4 7c.2-.1.4-.2.6-.2Z"/></svg>
+Cotizar por WhatsApp</a>
+<div>
+<button id="back">Ver despensas</button>
+<button id="clear-quote" type="button" disabled>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>
+Limpiar solicitud</button>
+<button id="copy">Copiar solicitud</button>
+</div>
+</div>
+</dialog>
+</body></html>
