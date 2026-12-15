@@ -28,11 +28,12 @@ const products = [
   {name:"Completa",title:"Despensa Completa",slug:"completa",price:599,items:[
     "Arroz extra|2","Frijol","Lentejas|2","Aceite vegetal","Azúcar morena Zulka","Avena","Fideo La Moderna|4","Galletas Marías|2","Leche Lala","Ensalada de verduras|2","Elote dorado","Atún Tuny|2","Café Legal","Papel higiénico Pétalo de 4 rollos","Servilletas"
   ]},
-  {name:"Kit de limpieza",slug:"kit-limpieza",price:139,items:[
+  {name:"Kit de limpieza",slug:"kit-limpieza",imageVersion:3,price:139,items:[
     "Jabón de barra Lirio de 150 g",
     "Detergente Roma de 1 kg",
     "Pasta de dientes Colgate Triple Acción de 75 ml",
-    "Clorox de 500 ml"
+    "Clorox de 500 ml",
+    "Jabón líquido Salvo de 300 ml"
   ]}
 ];
 const money = n => "$" + n.toLocaleString("es-MX") + " MXN";
@@ -59,7 +60,7 @@ window.addEventListener("scroll",highlight,{passive:true});
 window.addEventListener("resize",highlight);
 window.addEventListener("load",highlight);
 
-const productImage = p => "img/"+p.slug+".webp?v=2";
+const productImage = p => `img/${p.slug}.webp?v=${p.imageVersion ?? 2}`;
 
 const tabs=all(".switch button");
 function switchView(idx){
