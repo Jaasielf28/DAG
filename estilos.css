@@ -79,17 +79,10 @@ h3,.cardtext strong{font-size:clamp(1.3rem,1.8vw,1.7rem);font-weight:800;letter-
 .cardbtns .btn{min-height:46px;font-size:.94rem;flex:1;padding:0 .25em}
 .cardbtns .outline{flex:1.35}
 .cardbtns .outline:hover{background:#f1f5f9}
-#granos{background:#062646;color:#fff}
-[data-theme=dark] #granos{background:#132b44}
-.wholesale{display:grid;grid-template-columns:45% 49%;gap:6%;align-items:center}
-.wholesale .kicker{color:var(--gold);justify-content:flex-start}
-.wholesale h2{margin:16px 0 18px;text-wrap:balance}
-.grain-copy{max-width:46ch;color:#e1ebf5;font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.6;text-wrap:pretty}
-#grain-quote{margin-top:26px;min-height:52px;text-align:center;font-size:clamp(.9rem,1.2vw,1rem);padding:10px 1.2em}
-.wholesale figure{margin:0}
-.wholesale img{width:100%;height:auto;border-radius:18px}
-.wholesale figcaption{margin-top:12px;font-size:.9rem;line-height:1.45;color:#d5e1ed;text-align:center;text-wrap:balance}
-.grain-products{margin-bottom:12px;font-size:clamp(1.13rem,1.7vw,1.5rem);font-weight:700;line-height:1.3;text-wrap:balance}
+#galeria{background:#062646;color:#fff}
+[data-theme=dark] #galeria{background:#132b44}
+.gallery-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin-top:32px}
+.gallery-photos img{width:100%;height:auto;border-radius:18px}
 .brands{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 6%;width:min(96%,1100px);margin:40px auto 0}
 .brands div{display:grid;place-items:center;aspect-ratio:1.65;min-width:0;overflow:hidden;align-self:center}
 .brands img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
@@ -205,10 +198,7 @@ h1{font-size:clamp(2.25rem,10.65vw,3.55rem);line-height:1.04;margin:.35em 0 .56e
 .benefits strong{font-size:clamp(.86rem,3.45vw,1rem)}
 .benefits svg{width:30px}
 .block{padding:45px 0}
-.wholesale{grid-template-columns:1fr;gap:26px;max-width:520px}
-.wholesale h2{margin:12px 0 14px}
-#grain-quote{margin-top:20px;width:100%;padding-inline:8px}
-.wholesale figcaption{font-size:.85rem}
+.gallery-photos{grid-template-columns:1fr;max-width:520px;margin:24px auto 0}
 h2{font-size:clamp(1.7rem,6.8vw,2.15rem)}
 .title{gap:12px}
 .title:before,.title:after{width:clamp(15px,5vw,30px);height:2px}
