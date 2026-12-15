@@ -19,14 +19,20 @@ themeButton.onclick = () => {
   try { localStorage.setItem("dag-tema", next); } catch {}
 };
 const products = [
-  {name:"Básica",slug:"basica",price:180,items:[
+  {name:"Básica",title:"Despensa Básica",slug:"basica",price:180,items:[
     "Arroz extra","Frijol pinto","Aceite vegetal","Azúcar morena Zulka","Avena","Fideo La Moderna","Tomates molidos Del Fuerte|2"
   ]},
-  {name:"Intermedia",slug:"intermedia",price:260,items:[
+  {name:"Intermedia",title:"Despensa Intermedia",slug:"intermedia",price:260,items:[
     "Arroz extra","Frijol pinto","Aceite vegetal","Azúcar morena Zulka","Avena","Fideo La Moderna|2","Galletas Marías","Proteína de soya texturizada","Proti de 1 L","Trigo inflado","Papel higiénico Pétalo de 4 rollos"
   ]},
-  {name:"Completa",slug:"completa",price:599,items:[
+  {name:"Completa",title:"Despensa Completa",slug:"completa",price:599,items:[
     "Arroz extra|2","Frijol","Lentejas|2","Aceite vegetal","Azúcar morena Zulka","Avena","Fideo La Moderna|4","Galletas Marías|2","Leche Lala","Ensalada de verduras|2","Elote dorado","Atún Tuny|2","Café Legal","Papel higiénico Pétalo de 4 rollos","Servilletas"
+  ]},
+  {name:"Kit de limpieza",slug:"kit-limpieza",price:139,items:[
+    "Jabón de barra Lirio de 150 g",
+    "Detergente Roma de 1 kg",
+    "Pasta de dientes Colgate Triple Acción de 75 ml",
+    "Clorox de 500 ml"
   ]}
 ];
 const money = n => "$" + n.toLocaleString("es-MX") + " MXN";
@@ -65,14 +71,15 @@ function switchView(idx){
 tabs.forEach((b,i)=>b.onclick=()=>switchView(i));
 function details(i){
   const p=products[i];
-  $("#productName").textContent="Despensa "+p.name;
+  const title=p.title || p.name;
+  $("#productName").textContent=title;
   $("#cost").textContent=money(p.price);
   $("#contents").innerHTML=p.items.map(str=>{
     const [name,count="1"]=str.split("|");
     return `<li><b>${count} ×</b> ${name}</li>`;
   }).join("");
   $("#sheet").href=$("#flyer").src=productImage(p);
-  $("#flyer").alt="Imagen ilustrativa de la despensa "+p.name;
+  $("#flyer").alt="Imagen ilustrativa de "+title;
   $("#add").onclick=()=>{product.close();add(i)};
   switchView(0);
   product.showModal();
@@ -98,17 +105,18 @@ $("#back").onclick=()=>{quote.close();location.hash="despensas";$("#despensas").
 
 products.forEach((p,i)=>{
   const card=document.createElement("article");
+  const title=p.title || p.name;
   const units=p.items.reduce((a,s)=>a+Number(s.split("|")[1]||1),0);
-  card.innerHTML=`<img class="pack" src="${productImage(p)}" loading="lazy" alt="Selección ilustrativa de la despensa ${p.name}">
+  card.innerHTML=`<img class="pack" src="${productImage(p)}" loading="lazy" alt="Imagen ilustrativa de ${title}">
   <div class="cardtext"><div><h3>${p.name}</h3><span>${units} productos</span></div><strong>$${p.price} <small>MXN</small></strong></div>
-  <div class="cardbtns"><button class="btn outline" aria-label="Ver contenido de la despensa ${p.name}">Ver contenido</button><button class="btn navy" aria-label="Cotizar despensa ${p.name}">Cotizar</button></div>`;
+  <div class="cardbtns"><button class="btn outline" aria-label="Ver contenido de ${title}">Ver contenido</button><button class="btn navy" aria-label="Cotizar ${title}">Cotizar</button></div>`;
   card.querySelector(".outline").onclick=()=>details(i);
   card.querySelector(".navy").onclick=()=>add(i);
   $("#cards").append(card);
   const row=document.createElement("div");
   row.className="row";
   row.innerHTML=`<div><strong>${p.name}</strong><span>${money(p.price)} c/u</span></div>
-    <div class="qty"><button aria-label="Restar una despensa ${p.name}">−</button><input type="text" inputmode="numeric" maxlength="5" aria-label="Cantidad de despensas ${p.name}" value="0"><button aria-label="Sumar una despensa ${p.name}">+</button></div>`;
+    <div class="qty"><button aria-label="Restar una unidad de ${title}">−</button><input type="text" inputmode="numeric" maxlength="5" aria-label="Cantidad de ${title}" value="0"><button aria-label="Sumar una unidad de ${title}">+</button></div>`;
   const input=row.querySelector("input");
   input.onfocus=()=>input.select();
   input.oninput=()=>{
@@ -142,14 +150,14 @@ function update(active){
   counter.hidden=!quantity;
   counter.classList.toggle("wide",quantity>99);
   $(".quote-link").setAttribute("aria-label",quantity
-    ? `Mi cotización, ${quantity} ${quantity===1?"despensa":"despensas"}`
+    ? `Mi cotización, ${quantity} ${quantity===1?"unidad":"unidades"}`
     : "Mi cotización");
   $("#copy").disabled=!quantity;
   $("#clear-quote").disabled=!quantity;
   $("#message").hidden=true;
   $("#status").textContent="";
   const message = quantity ? [
-    "Hola, DAG. Me gustaría cotizar las siguientes despensas.",
+    "Hola, DAG. Me gustaría cotizar el siguiente pedido.",
     "",
     ...lines,
     "",
