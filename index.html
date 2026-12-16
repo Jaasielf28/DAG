@@ -20,11 +20,12 @@
 <link rel="icon" href="img/dag.svg">
 <link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/portada.webp?v=2" as="image">
-<link rel="stylesheet" href="estilos.css?v=11">
-<script src="sitio.js?v=11" defer></script>
+<link rel="stylesheet" href="estilos.css?v=12">
+<script src="sitio.js?v=12" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="wa-icon" viewBox="0 0 24 24"><path d="M21.5 11.7a9.5 9.5 0 0 1-14.1 8.4L2 21.6l1.5-5.2a9.5 9.5 0 1 1 18-4.7Z"/><path stroke="none" fill="currentColor" d="M8 6.8c.4-.1.8 0 1 .4l1.1 2.6c.2.4-.2.8-.8 1.5-.2.2-.2.4 0 .7a7.3 7.3 0 0 0 3.7 3c.3.1.4 0 .6-.2l1-1.3c.2-.3.5-.3.8-.2l2.4 1.2c.3.2.3.5.2 1-.2 1.3-1.7 2.2-3 2.1-2.8-.2-6.4-2.6-8.1-5.6C5.6 9.8 6.2 7.8 7.4 7c.2-.1.4-.2.6-.2Z"/></symbol>
 <symbol id="box" viewBox="0 0 24 24"><path d="m3 6.8 9-5 9 5v10.4l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10.4M7.5 4.3l9 5v4"/></symbol>
 <symbol id="list" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1.5"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8 11h8m-8 5h6"/></symbol>
 <symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4ZM8 10h8m-8 4h5"/></symbol>
@@ -160,9 +161,14 @@ Mi cotización
 <strong>Calle Francisco I. Madero 318, interior 77</strong><br>
 Col. Santa Anita Camino Real<br>
 San Pedro Tlaquepaque, Jalisco
+<span class="contact-number"><strong>WhatsApp</strong> +52 1 33 1446 0232</span>
 </address>
+<div class="location-actions">
 <a class="btn navy" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle+Francisco+I.+Madero+318,+Santa+Anita,+San+Pedro+Tlaquepaque,+Jalisco,+Mexico" target="_blank" rel="noopener noreferrer">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>Cómo llegar</a>
+<a class="btn wa-button" id="contact-whatsapp" href="https://wa.me/5213314460232" target="_blank" rel="noopener noreferrer">
+<svg aria-hidden="true"><use href="#wa-icon"/></svg>Abrir WhatsApp</a>
+</div>
 </div>
 <iframe title="Mapa de DAG en Calle Francisco I. Madero 318, Santa Anita" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps?q=Calle+Francisco+I.+Madero+318,+Santa+Anita,+San+Pedro+Tlaquepaque,+Jalisco,+Mexico&amp;hl=es&amp;z=17&amp;output=embed"></iframe>
 </section>
@@ -187,8 +193,8 @@ San Pedro Tlaquepaque, Jalisco
 <div role="status" id="status"></div>
 </div>
 <div class="modal-foot quote-actions">
-<a class="btn" id="whatsapp" target="_blank" rel="noopener noreferrer" aria-disabled="true" role="link">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 11.7a9.5 9.5 0 0 1-14.1 8.4L2 21.6l1.5-5.2a9.5 9.5 0 1 1 18-4.7Z"/><path stroke="none" fill="currentColor" d="M8 6.8c.4-.1.8 0 1 .4l1.1 2.6c.2.4-.2.8-.8 1.5-.2.2-.2.4 0 .7a7.3 7.3 0 0 0 3.7 3c.3.1.4 0 .6-.2l1-1.3c.2-.3.5-.3.8-.2l2.4 1.2c.3.2.3.5.2 1-.2 1.3-1.7 2.2-3 2.1-2.8-.2-6.4-2.6-8.1-5.6C5.6 9.8 6.2 7.8 7.4 7c.2-.1.4-.2.6-.2Z"/></svg>
+<a class="btn wa-button" id="whatsapp" target="_blank" rel="noopener noreferrer" aria-disabled="true" role="link">
+<svg aria-hidden="true"><use href="#wa-icon"/></svg>
 Cotizar por WhatsApp</a>
 <div>
 <button id="back">Ver catálogo</button>

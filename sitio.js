@@ -1,6 +1,6 @@
 "use strict";
-const destinoWhatsApp = "5213314460232";
 const $ = s => document.querySelector(s);
+const destinoWhatsApp = $("#contact-whatsapp").href;
 const all = s => [...document.querySelectorAll(s)];
 const whatsapp = $("#whatsapp");
 const root = document.documentElement;
@@ -171,7 +171,7 @@ function update(active){
   $("#message").value = message;
   whatsapp.setAttribute("aria-disabled", String(!quantity));
   if (quantity) {
-    whatsapp.href = "https://wa.me/" + destinoWhatsApp + "?text=" + encodeURIComponent(message);
+    whatsapp.href = destinoWhatsApp + "?text=" + encodeURIComponent(message);
   } else {
     whatsapp.removeAttribute("href");
   }
