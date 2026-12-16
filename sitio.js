@@ -25,8 +25,9 @@ const products = [
   {name:"Intermedia",title:"Despensa Intermedia",slug:"intermedia",price:260,items:[
     "Arroz extra","Frijol pinto","Aceite vegetal","Azúcar morena Zulka","Avena","Fideo La Moderna|2","Galletas Marías","Proteína de soya texturizada","Proti de 1 L","Trigo inflado","Papel higiénico Pétalo de 4 rollos"
   ]},
-  {name:"Completa",title:"Despensa Completa",slug:"completa",price:599,items:[
-    "Arroz extra|2","Frijol","Lentejas|2","Aceite vegetal","Azúcar morena Zulka","Avena","Fideo La Moderna|4","Galletas Marías|2","Leche Lala","Ensalada de verduras|2","Elote dorado","Atún Tuny|2","Café Legal","Papel higiénico Pétalo de 4 rollos","Servilletas"
+  {name:"Completa",title:"Despensa Completa",slug:"completa",imageVersion:3,price:599,items:[
+    "Arroz extra|2","Frijol","Lentejas|2","Aceite vegetal","Azúcar morena Zulka","Avena","Fideo La Moderna|4","Galletas Marías|2","Leche Lala","Ensalada de verduras|2","Elote dorado","Atún Tuny|2","Café Legal","Papel higiénico Pétalo de 4 rollos","Servilletas",
+    "Pasta de dientes Colgate Triple Acción de 75 ml"
   ]},
   {name:"Kit de limpieza",slug:"kit-limpieza",imageVersion:3,price:139,items:[
     "Jabón de barra Lirio de 150 g",
@@ -53,7 +54,8 @@ document.addEventListener("keydown",e=>{
 document.addEventListener("focusin",e=>{if(!e.target.closest("header")) menu(false)});
 const links=all("nav a");
 function highlight(){
-  const active=links.filter(a=>$(a.hash).getBoundingClientRect().top<=window.innerHeight*.34).pop()||links[0];
+  const atEnd=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
+  const active=atEnd ? links[links.length-1] : links.filter(a=>$(a.hash).getBoundingClientRect().top<=window.innerHeight*.34).pop()||links[0];
   links.forEach(a=>a===active?a.setAttribute("aria-current","location"):a.removeAttribute("aria-current"));
 }
 window.addEventListener("scroll",highlight,{passive:true});
@@ -237,7 +239,7 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
       observer.unobserve(entry.target);
     }
   }, {rootMargin: "0px 0px -12px 0px"});
-  all(".benefits .wrap, .catalog .title, .catalog .sub, .cards article, .catalog .note, #galeria .title, .gallery-photos img, #marcas .title, .brand-reel, .company > *, footer .wrap")
+  all(".benefits .wrap, .catalog .title, .catalog .sub, .cards article, .catalog .note, #galeria .title, .gallery-photos img, #marcas .title, .brand-reel, .company > *, .location > *, footer .wrap")
     .forEach(element => reveal.observe(element));
 }
 
