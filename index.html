@@ -3,8 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DAG | Distribuidora de Alimentos Guadalajara</title>
-<meta name="description" content="Conoce las despensas que DAG arma y distribuye en Guadalajara y cotiza tu pedido para hogares, empresas e instituciones.">
+<title>Despensas en Guadalajara | DAG Distribuidora de Alimentos</title>
+<meta name="description" content="Compara precios y cotiza despensas y kits de limpieza por WhatsApp con DAG. Estamos en Tlaquepaque, Jalisco, y hacemos envíos a todo México.">
+<link rel="canonical" href="https://distribuidoragdl.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:locale" content="es_MX">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DAG Distribuidora de Alimentos Guadalajara">
+<meta property="og:title" content="Despensas en Guadalajara | DAG Distribuidora de Alimentos">
+<meta property="og:description" content="Compara nuestras despensas y el kit de limpieza. Cotiza tu pedido por WhatsApp con envío a todo México.">
+<meta property="og:url" content="https://distribuidoragdl.com/">
+<meta property="og:image" content="https://distribuidoragdl.com/img/portada.webp">
+<meta property="og:image:alt" content="Despensa DAG con arroz, aceite, leche y conservas">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://distribuidoragdl.com/#empresa",
+      "name": "Distribuidora de Alimentos Guadalajara",
+      "alternateName": "DAG",
+      "url": "https://distribuidoragdl.com/",
+      "logo": "https://distribuidoragdl.com/img/dag.svg",
+      "image": "https://distribuidoragdl.com/img/despensas-bodega-2.jpg",
+      "description": "Armado y distribución de despensas y kits de limpieza para hogares, empresas e instituciones.",
+      "areaServed": {"@type": "Country", "name": "México"},
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Calle Francisco I. Madero 318, interior 77, Col. Santa Anita Camino Real",
+        "addressLocality": "San Pedro Tlaquepaque",
+        "addressRegion": "Jalisco",
+        "addressCountry": "MX"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Ventas por WhatsApp",
+        "telephone": "+523314460232",
+        "url": "https://wa.me/5213314460232",
+        "availableLanguage": "es"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "name": "DAG Distribuidora de Alimentos Guadalajara",
+      "alternateName": "DAG",
+      "url": "https://distribuidoragdl.com/",
+      "inLanguage": "es-MX",
+      "publisher": {"@id": "https://distribuidoragdl.com/#empresa"}
+    }
+  ]
+}
+</script>
 <meta name="theme-color" content="#082746">
 <script>
   // Aplica el tema antes de que el navegador pinte el contenido.
@@ -21,7 +72,7 @@
 <link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/portada.webp?v=2" as="image">
 <link rel="stylesheet" href="estilos.css?v=12">
-<script src="sitio.js?v=12" defer></script>
+<script src="sitio.js?v=13" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -88,7 +139,24 @@ Mi cotización
 <div class="wrap">
 <h2 class="title">Despensas y kit de limpieza</h2>
 <p class="sub">Elige la que mejor se adapte a tu presupuesto.</p>
-<div class="cards" id="cards"></div>
+<div class="cards" id="cards">
+<article id="basica" data-title="Despensa Básica">
+  <img class="pack" src="img/basica.webp?v=2" loading="lazy" alt="Imagen ilustrativa de Despensa Básica">
+  <div class="cardtext"><div><h3>Básica</h3><span></span></div><strong>$<bdi>180</bdi> <small>MXN</small></strong></div>
+</article>
+<article id="intermedia" data-title="Despensa Intermedia">
+  <img class="pack" src="img/intermedia.webp?v=2" loading="lazy" alt="Imagen ilustrativa de Despensa Intermedia">
+  <div class="cardtext"><div><h3>Intermedia</h3><span></span></div><strong>$<bdi>260</bdi> <small>MXN</small></strong></div>
+</article>
+<article id="completa" data-title="Despensa Completa">
+  <img class="pack" src="img/completa.webp?v=3" loading="lazy" alt="Imagen ilustrativa de Despensa Completa">
+  <div class="cardtext"><div><h3>Completa</h3><span></span></div><strong>$<bdi>599</bdi> <small>MXN</small></strong></div>
+</article>
+<article id="kit-limpieza" data-title="Kit de limpieza">
+  <img class="pack" src="img/kit-limpieza.webp?v=3" loading="lazy" alt="Imagen ilustrativa del kit de limpieza">
+  <div class="cardtext"><div><h3>Kit de limpieza</h3><span></span></div><strong>$<bdi>139</bdi> <small>MXN</small></strong></div>
+</article>
+</div>
 <p class="note">Precios por unidad en pesos mexicanos. Las imágenes son ilustrativas.</p>
 </div>
 </section>

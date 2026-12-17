@@ -18,25 +18,33 @@ themeButton.onclick = () => {
   applyTheme(next);
   try { localStorage.setItem("dag-tema", next); } catch {}
 };
-const products = [
-  {name:"Básica",title:"Despensa Básica",slug:"basica",price:180,items:[
+const contentsById = {
+  basica:[
     "Arroz extra","Frijol pinto","Aceite vegetal","Azúcar morena Zulka","Avena","Fideo La Moderna","Tomates molidos Del Fuerte|2"
-  ]},
-  {name:"Intermedia",title:"Despensa Intermedia",slug:"intermedia",price:260,items:[
+  ],
+  intermedia:[
     "Arroz extra","Frijol pinto","Aceite vegetal","Azúcar morena Zulka","Avena","Fideo La Moderna|2","Galletas Marías","Proteína de soya texturizada","Proti de 1 L","Trigo inflado","Papel higiénico Pétalo de 4 rollos"
-  ]},
-  {name:"Completa",title:"Despensa Completa",slug:"completa",imageVersion:3,price:599,items:[
+  ],
+  completa:[
     "Arroz extra|2","Frijol","Lentejas|2","Aceite vegetal","Azúcar morena Zulka","Avena","Fideo La Moderna|4","Galletas Marías|2","Leche Lala","Ensalada de verduras|2","Elote dorado","Atún Tuny|2","Café Legal","Papel higiénico Pétalo de 4 rollos","Servilletas",
     "Pasta de dientes Colgate Triple Acción de 75 ml"
-  ]},
-  {name:"Kit de limpieza",slug:"kit-limpieza",imageVersion:3,price:139,items:[
+  ],
+  "kit-limpieza":[
     "Jabón de barra Lirio de 150 g",
     "Detergente Roma de 1 kg",
     "Pasta de dientes Colgate Triple Acción de 75 ml",
     "Clorox de 500 ml",
     "Jabón líquido Salvo de 300 ml"
-  ]}
-];
+  ]
+};
+const products = all("#cards article").map(card => ({
+  card,
+  name: card.querySelector("h3").textContent,
+  title: card.dataset.title,
+  price: Number(card.querySelector(".cardtext bdi").textContent),
+  image: card.querySelector(".pack").getAttribute("src"),
+  items: contentsById[card.id]
+}));
 const money = n => "$" + n.toLocaleString("es-MX") + " MXN";
 const counts = products.map(()=>0);
 const product = $("#product"), quote = $("#quote");
@@ -62,8 +70,6 @@ window.addEventListener("scroll",highlight,{passive:true});
 window.addEventListener("resize",highlight);
 window.addEventListener("load",highlight);
 
-const productImage = p => `img/${p.slug}.webp?v=${p.imageVersion ?? 2}`;
-
 const tabs=all(".switch button");
 function switchView(idx){
   tabs.forEach((btn,i)=>btn.setAttribute("aria-pressed",String(i===idx)));
@@ -81,7 +87,7 @@ function details(i){
     const [name,count="1"]=str.split("|");
     return `<li><b>${count} ×</b> ${name}</li>`;
   }).join("");
-  $("#sheet").href=$("#flyer").src=productImage(p);
+  $("#sheet").href=$("#flyer").src=p.image;
   $("#flyer").alt="Imagen ilustrativa de "+title;
   $("#add").onclick=()=>{product.close();add(i)};
   switchView(0);
@@ -107,15 +113,13 @@ all("dialog").forEach(d=>{
 $("#back").onclick=()=>{quote.close();location.hash="despensas";$("#despensas").scrollIntoView()};
 
 products.forEach((p,i)=>{
-  const card=document.createElement("article");
+  const card=p.card;
   const title=p.title || p.name;
   const units=p.items.reduce((a,s)=>a+Number(s.split("|")[1]||1),0);
-  card.innerHTML=`<img class="pack" src="${productImage(p)}" loading="lazy" alt="Imagen ilustrativa de ${title}">
-  <div class="cardtext"><div><h3>${p.name}</h3><span>${units} productos</span></div><strong>$${p.price} <small>MXN</small></strong></div>
-  <div class="cardbtns"><button class="btn outline" aria-label="Ver contenido de ${title}">Ver contenido</button><button class="btn navy" aria-label="Cotizar ${title}">Cotizar</button></div>`;
+  card.querySelector(".cardtext span").textContent=units+" productos";
+  card.insertAdjacentHTML("beforeend",`<div class="cardbtns"><button class="btn outline" aria-label="Ver contenido de ${title}">Ver contenido</button><button class="btn navy" aria-label="Cotizar ${title}">Cotizar</button></div>`);
   card.querySelector(".outline").onclick=()=>details(i);
   card.querySelector(".navy").onclick=()=>add(i);
-  $("#cards").append(card);
   const row=document.createElement("div");
   row.className="row";
   row.innerHTML=`<div><strong>${p.name}</strong><span>${money(p.price)} c/u</span></div>
