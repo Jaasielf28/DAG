@@ -20,13 +20,43 @@ themeButton.onclick = () => {
 };
 const contentsById = {
   basica:[
-    "Arroz extra","Frijol pinto","Aceite vegetal","Azúcar morena Zulka","Avena","Fideo La Moderna","Tomates molidos Del Fuerte|2"
+    "Arroz de 1 kg",
+    "Frijol pinto de 1 kg",
+    "Aceite vegetal de 800 ml",
+    "Azúcar morena Zulka de 900 g",
+    "Avena de 380 g",
+    "Fideo La Moderna de 200 g",
+    "Tomates molidos Del Fuerte de 210 ml|2"
   ],
   intermedia:[
-    "Arroz extra","Frijol pinto","Aceite vegetal","Azúcar morena Zulka","Avena","Fideo La Moderna|2","Galletas Marías","Proteína de soya texturizada","Proti de 1 L","Trigo inflado","Papel higiénico Pétalo de 4 rollos"
+    "Arroz extra de 1 kg",
+    "Frijol pinto de 1 kg",
+    "Aceite vegetal de 800 ml",
+    "Azúcar morena Zulka de 1 kg",
+    "Avena de 380 g",
+    "Fideo La Moderna de 200 g|2",
+    "Galletas Marías de 170 g",
+    "Proteína de soya texturizada de 330 g",
+    "Leche Nutri o Proti de 1 L",
+    "Trigo inflado de 1 kg",
+    "Papel higiénico Pétalo de 4 rollos"
   ],
   completa:[
-    "Arroz extra|2","Frijol","Lentejas|2","Aceite vegetal","Azúcar morena Zulka","Avena","Fideo La Moderna|4","Galletas Marías|2","Leche Lala","Ensalada de verduras|2","Elote dorado","Atún Tuny|2","Café Legal","Papel higiénico Pétalo de 4 rollos","Servilletas",
+    "Arroz de 1 kg|2",
+    "Frijol de 1 kg",
+    "Lentejas chicas de 500 g|2",
+    "Aceite vegetal de 800 ml",
+    "Azúcar morena Zulka de 1 kg",
+    "Avena de 380 g",
+    "Fideo La Moderna de 200 g|4",
+    "Galletas Marías de 170 g|2",
+    "Leche Lala o Santa Clara de 1 L",
+    "Ensalada de verduras Herdez de 220 g|2",
+    "Elote dorado de 220 g",
+    "Atún Tuny o Dolores de 133 g|2",
+    "Café Legal de 50 g",
+    "Papel higiénico Pétalo de 4 rollos de 300 hojas cada uno",
+    "Paquete de 100 servilletas",
     "Pasta de dientes Colgate Triple Acción de 75 ml"
   ],
   "kit-limpieza":[
